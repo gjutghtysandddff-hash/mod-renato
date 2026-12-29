@@ -5,11 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: unzip -o '*.zip'
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '8.8', cache-provider: basic }
-      - run: gradle build
+      - run: |
+          find . -name '*.gradle' -o -name '*.java'
+          cd "$(dirname "$(find . -name settings.gradle | head -n1)")"
+          gradle build
       - uses: actions/upload-artifact@v7
-        with: { name: mod, path: build/libs/*.jar }
+        with: { name: mod, path: '**/build/libs/*.jar' }
